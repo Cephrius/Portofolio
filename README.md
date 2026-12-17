@@ -1,41 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CS-320 Portfolio
 
-## Getting Started
+This portfolio contains selected work from CS-320: Software Test, Automation, and Quality Assurance.
 
-First, run the development server:
+## Project One: Contact Service
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+The contact service stores contact objects in memory and supports adding, deleting, and updating contact records. The contact class validates required fields and length or format limits. The JUnit files include positive, negative, and boundary-focused cases.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- [Contact.java](CS-320/Project-One/ContactService/Contact.java)
+- [ContactService.java](CS-320/Project-One/ContactService/ContactService.java)
+- [ContactTest.java](CS-320/Project-One/ContactService/ContactTest.java)
+- [ContactServiceTest.java](CS-320/Project-One/ContactService/ContactServiceTest.java)
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+Names, phone numbers, and addresses in the public test fixtures are fictional sample values.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Project Two: Summary and Reflections
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+- [Summary and Reflections Report](CS-320/Project-Two/Summary-and-Reflections.md)
 
-## Learn More
+## Reflection
 
-To learn more about Next.js and the frameworks used, take a look at the following resources:
-- [TailwindCSS Documentation](https://tailwindcss.com/docs) - learn about Tailwind CSS and its features.
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### How can I ensure that my code, program, or software is functional and secure?
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+I can make software more dependable by translating requirements into specific checks, validating inputs at system boundaries, and writing automated tests for expected and invalid cases. For the contact service, that means checking nulls, maximum field lengths, exact phone-number format, duplicate identifiers, deletion, and each update operation. I also need to review code for unsafe assumptions, protect private information, and rerun tests after changes. A high line-coverage percentage is useful evidence that code paths ran, but it does not prove every behavior is correct; assertions must check meaningful outcomes.
 
-## Deploy on Vercel
+### How do I interpret user needs and incorporate them into a program?
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+I identify the data, actions, and constraints in the request, then convert them into acceptance criteria. For example, “contact ID is unique and cannot be updated” becomes checks for duplicate insertion and an immutable ID. I confirm each requirement has a corresponding implementation and test, and ask for clarification when wording leaves behavior uncertain. This keeps the feature tied to user needs rather than assumptions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### How do I approach designing software?
 
-## Tools Used
+I start with required behavior and data constraints, then divide responsibilities into small parts. In this project, Contact represents and validates one record, while ContactService manages the in-memory collection and its add, delete, and update operations. I prefer straightforward designs that are easy to test and maintain, and consider error handling and edge cases before adding complexity. I use tests and feedback to refine the design.
 
-- JavaScript
-- Next.JS
-- React
-- Tailwind CSS
+## Use of Generative AI
+
+Generative AI was used as an editing and organization aid while preparing this portfolio README and report. I reviewed the resulting text and artifacts before adding them to the portfolio.
